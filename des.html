@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For All Women · Women's Day Letter</title>
+    <!-- Font Awesome 6 (free) for subtle icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: linear-gradient(145deg, #f9e9ec 0%, #fbe9f0 40%, #f1e1e6 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1.5rem;
+            line-height: 1.6;
+            color: #3a2c2f;
+        }
+
+        .floral-pattern {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.08"><path fill="%23b56876" d="M24 42q-3-8 2-14t14-4q5 2 8 8t-1 13q-3 6-11 7t-12-10zm34-10q-2-5 2-9t9-2q4 2 6 7t-2 9q-3 4-8 4t-7-9zM32 70q-4-6 0-13t12-7q7 0 11 7t-1 14q-4 5-11 5t-11-6z"/></svg>');
+            background-repeat: repeat;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .letter-card {
+            position: relative;
+            z-index: 10;
+            max-width: 760px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border-radius: 36px 36px 36px 36px;
+            box-shadow: 0 25px 50px -10px rgba(110, 50, 65, 0.25),
+                        0 0 0 1.5px rgba(255, 230, 240, 0.9) inset,
+                        0 0 0 3px rgba(255, 255, 255, 0.6) inset;
+            padding: 3rem 2.5rem;
+            transition: all 0.3s ease;
+        }
+
+        /* decorative floral divider */
+        .divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin: 2rem 0 1.8rem;
+            color: #b38b96;
+        }
+        .divider .line {
+            flex: 1;
+            height: 1.5px;
+            background: linear-gradient(90deg, transparent, #e5bac4, #d9a6b3, #e5bac4, transparent);
+        }
+        .divider i {
+            font-size: 1.6rem;
+            opacity: 0.7;
+            color: #c88193;
+        }
+
+        /* main title */
+        .global-title {
+            text-align: center;
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+            font-weight: 400;
+            font-family: 'Times New Roman', serif;
+            color: #5e3e48;
+            margin-bottom: 0.3rem;
+            text-shadow: 2px 2px 0 rgba(255, 245, 240, 0.8);
+        }
+        .global-sub {
+            text-align: center;
+            font-style: italic;
+            font-size: 1.15rem;
+            color: #8d6978;
+            border-bottom: 1px dashed #e2bdc9;
+            padding-bottom: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .greeting {
+            font-size: 1.4rem;
+            font-family: 'Georgia', serif;
+            color: #682c42;
+            margin-bottom: 1.25rem;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .greeting i {
+            font-size: 2rem;
+            color: #b74e6e;
+        }
+
+        .letter-body p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            color: #3d2e34;
+            text-align: justify;
+            text-justify: inter-word;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, rgba(255, 215, 225, 0.5) 0%, rgba(255, 215, 225, 0.5) 40%);
+            padding: 0.1rem 0.3rem;
+            font-weight: 500;
+            border-radius: 6px;
+        }
+
+        .stanza {
+            padding-left: 1.5rem;
+            border-left: 3px solid #e3a7b7;
+            margin: 2rem 0 1.8rem;
+            font-style: italic;
+            color: #65424f;
+        }
+
+        .signature {
+            margin-top: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            font-family: 'Georgia', serif;
+        }
+        .signature .name {
+            font-size: 2.1rem;
+            font-style: italic;
+            font-weight: 400;
+            color: #512e3c;
+            border-bottom: 2px dotted #cf9fab;
+            line-height: 1.2;
+        }
+        .signature .role {
+            font-size: 1rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-top: 0.5rem;
+            color: #9f7484;
+        }
+
+        .badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem 1.2rem;
+            justify-content: center;
+            margin: 2.2rem 0 0.5rem;
+        }
+        .badge {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(2px);
+            padding: 0.45rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            border: 1px solid rgba(220, 150, 170, 0.7);
+            color: #724c5a;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+            font-weight: 500;
+        }
+        .badge i {
+            margin-right: 0.4rem;
+            color: #c36582;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.95rem;
+            color: #8c697b;
+        }
+
+        /* floating mini elements */
+        .floating-petal {
+            position: absolute;
+            opacity: 0.15;
+            font-size: 2.8rem;
+            z-index: 2;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        @media (max-width: 550px) {
+            .letter-card {
+                padding: 2rem 1.5rem;
+            }
+            .global-title {
+                font-size: 2rem;
+            }
+            .greeting {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- background floral dust -->
+    <div class="floral-pattern"></div>
+
+    <!-- floating petals (pure decoration) -->
+    <div class="floating-petal" style="top: 5%; left: 3%; transform: rotate(-15deg);">🌷</div>
+    <div class="floating-petal" style="bottom: 8%; right: 2%; transform: rotate(25deg);">🌸</div>
+    <div class="floating-petal" style="top: 20%; right: 8%; opacity: 0.1; font-size: 4rem;">🌹</div>
+
+    <!-- main letter card - addressed to all women -->
+    <div class="letter-card">
+        <div class="global-title">✧  MARCH 8  ✧</div>
+        <div class="global-sub">to every woman, everywhere</div>
+
+        <!-- greeting line with icon -->
+        <div class="greeting">
+            <i class="fa-regular fa-heart"></i> 
+            <span>Dear Women of the World,</span>
+        </div>
+
+        <!-- letter body -->
+        <div class="letter-body">
+            <p>
+                On this day, the eighth of March, the earth leans a little closer to the sun, and we pause—<span class="highlight">collectively, gratefully</span>—to honour you. Not just the idea of womanhood, but the living, breathing reality of it: the mothers, daughters, friends, thinkers, creators, warriors, and dreamers. This letter is for <strong>all of you</strong>, without borders or labels.
+            </p>
+
+            <p>
+                You are the <span class="highlight">first story</span> many of us ever hear—the lullaby, the gentle hand, the unwavering presence. You are also the <span class="highlight">fierce whisper</span> that says <em>“you can”</em> when the world says “you cannot.” In boardrooms and fields, at kitchen tables and protest lines, in laboratories and nursery corners, you shape reality with your courage and grace. Your strength is not loud; it is <strong>steady</strong>—like the tide that never stops reshaping the shore.
+            </p>
+
+            <div class="divider">
+                <span class="line"></span>
+                <i class="fa-regular fa-star"></i>
+                <span class="line"></span>
+            </div>
+
+            <p>
+                To the woman raising children while building a career, to the one who chooses a different path, to the one healing from wounds that don’t show — <span class="highlight">we see you</span>. To the grandmother whose hands hold centuries of resilience, to the teenager raising her voice for what is right, to every woman who has ever been made to feel small yet stood tall — <span class="highlight">you matter</span>. Your existence is poetry in motion, and the world is softer, brighter, kinder because of you.
+            </p>
+
+            <div class="stanza">
+                “She was a vessel of life,<br>
+                a keeper of light,<br>
+                a storm and a shelter —<br>
+                she was, and is, everything.”
+            </div>
+
+            <p>
+                Today we celebrate not only the visible milestones, but the <strong>quiet revolutions</strong> that happen every day: the choice to be kind when it’s difficult, to persist when it’s easier to give up, to love even when love has not been shown. You carry generations on your backs and galaxies in your eyes. 
+            </p>
+
+            <p>
+                This letter is a small <i class="fa-regular fa-leaf" style="color:#a65771;"></i> token, a thank you that can never be large enough. May you always claim the space you deserve, may your voices echo without apology, and may you find endless reasons to smile — today and every day.
+            </p>
+        </div>
+
+        <!-- small badges: universal qualities -->
+        <div class="badge-row">
+            <span class="badge"><i class="fa-regular fa-gem"></i> resilience</span>
+            <span class="badge"><i class="fa-regular fa-sun"></i> warmth</span>
+            <span class="badge"><i class="fa-regular fa-hand-peace"></i> wisdom</span>
+            <span class="badge"><i class="fa-regular fa-heart"></i> courage</span>
+            <span class="badge"><i class="fa-regular fa-compass"></i> grace</span>
+        </div>
+
+        <!-- signature area (from all of us) -->
+        <div class="signature">
+            <div class="name">with gratitude</div>
+            <div class="role">from every heart you've touched</div>
+        </div>
+
+        <!-- subtle closing line -->
+        <div class="footer-note">
+            <i class="fa-regular fa-calendar"></i> International Women's Day · March 8th
+        </div>
+    </div>
+
+    <!-- tiny extra personalisation: hover effect subtle (already there) -->
+</body>
+</html>
